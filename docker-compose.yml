@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:17
+    container_name: url-shortner-project
+    restart: always
+    environment:
+      POSTGRES_USER: Url
+      POSTGRES_PASSWORD: Url123
+      POSTGRES_DB: UrlDb
+    ports:
+      - "5432:5432"
+    volumes:
+      - url_shortner:/var/lib/postgresql/data
+
+volumes:
+  url_shortner:
